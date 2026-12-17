@@ -2,8 +2,7 @@
 
 #pragma once
 
-#include "CoreMinimal.h"
-#include "BlueprintComponentReference.h"
+#include "BCR.h"
 #include "GameplayTagContainer.h"
 #include "Components/SceneComponent.h"
 #include "Shared/Data/CISCoreTypes.h"
@@ -47,7 +46,7 @@ public:
 	FCISOnFocusLostSignature OnFocusLostDelegate;
 	
 protected:
-	/** At least of of these components needs to be hit with a focus query to activiate this focus component */
+	/** At least one of these components needs to be hit with a focus query to activiate this focus component */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="CommonInteractionSystem|Setup", meta=(AllowedClasses="/Script/Engine.PrimitiveComponent"))
 	TArray<FBlueprintComponentReference> LinkedPrimitiveComponents;
 	

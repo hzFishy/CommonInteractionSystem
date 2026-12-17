@@ -200,7 +200,7 @@ public:
 	UCISInteractionComponent* GetInteractionComponentFromInteractionTrace();
 	
 	UFUNCTION(BlueprintCallable, Category="CommonInteractionSystem|Interaction")
-	bool TryInteraction(const FGameplayTagContainer& SourceInteractionTags);
+	bool TryInteraction(FGameplayTagContainer SourceInteractionTags);
 	
 protected:
 	void OnInputSingleOrHoldInteractionStart(UCISInteractionComponent* InteractionComponent,

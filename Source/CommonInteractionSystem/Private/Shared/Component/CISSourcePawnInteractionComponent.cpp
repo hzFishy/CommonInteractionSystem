@@ -345,7 +345,7 @@ UCISInteractionComponent* UCISSourcePawnInteractionComponent::GetInteractionComp
 	return nullptr;
 }
 
-bool UCISSourcePawnInteractionComponent::TryInteraction(const FGameplayTagContainer& SourceInteractionTags)
+bool UCISSourcePawnInteractionComponent::TryInteraction(FGameplayTagContainer SourceInteractionTags)
 {
 	if (InteractionStartPoint.IsValid())
 	{
