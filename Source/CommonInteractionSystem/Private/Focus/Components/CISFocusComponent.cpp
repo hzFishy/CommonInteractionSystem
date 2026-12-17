@@ -154,21 +154,21 @@ bool UCISFocusComponent::CanFocus(APawn* SourcePawn, FCISInteractionFocusParams&
 	// if we are not focusable deny
 	if (!bFocusable || !FoundOwnerInteractionComponent.IsValid()) { return false; }
 	
+	bool bResult = false;
+	
+	// get potential extra settings
+	if (GetOwner()->Implements<UCISInteractionCustomization>())
+	{
+		bResult = ICISInteractionCustomization::Execute_CanFocusWith(GetOwner(), SourcePawn, InteractionFocusParams);
+		return bResult;
+	}
+	
 	// check if interaction component accepts the source
 	FCISInteractionParams InteractionParams;
 	InteractionParams.HitResult = InteractionFocusParams.FocusHitResult;
 	InteractionParams.SourceInteractionTags = InteractionFocusParams.SourceInteractionTags;
 	InteractionParams.ConsideredFocusComponent = this;
-	bool bResult = FoundOwnerInteractionComponent->CanInteractWith(SourcePawn, InteractionParams);
-	
-	if (bResult)
-	{
-		// get potential extra settings
-		if (GetOwner()->Implements<UCISInteractionCustomization>())
-		{
-			bResult = ICISInteractionCustomization::Execute_CanFocusWith(GetOwner(), SourcePawn, InteractionFocusParams);
-		}
-	}
+	bResult = FoundOwnerInteractionComponent->CanInteractWith(SourcePawn, InteractionParams);
 	
 	return bResult;
 }

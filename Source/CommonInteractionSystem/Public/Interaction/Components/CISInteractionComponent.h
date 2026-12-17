@@ -144,6 +144,7 @@ public:
 	bool IsHoldType() const;
 	
 	/** Set new interactable state */
+	UFUNCTION(BlueprintCallable, Category="CommonInteractionSystem|Interaction")
 	virtual void SetInteractable(bool bNewValue);
 	
 	UFUNCTION(BlueprintCallable, Category="CommonInteractionSystem|Interaction")
